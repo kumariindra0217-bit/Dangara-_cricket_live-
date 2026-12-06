@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dangara Cricket Tournament | Live Score</title>
+<style>
+:root{--bg:#08111f;--panel:#111e30;--panel2:#17283e;--line:#29405c;--text:#f4f7fb;--muted:#a9bad0;--green:#39d98a;--gold:#ffc857;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#142b45 0,#08111f 52%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 16px;text-align:center;border-bottom:1px solid var(--line);background:#08111fbb}
+.logo{font-size:12px;letter-spacing:4px;color:var(--green);font-weight:800}.brand{font-size:clamp(25px,5vw,42px);font-weight:900;line-height:1.1;margin:8px 0}.sub{color:var(--muted)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
+button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+button.primary{background:var(--green);border-color:var(--green);color:#062016}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1050px;margin:auto;padding:12px 16px 50px}.view{display:none}.view.active{display:block}
+.card{background:linear-gradient(145deg,#14243a,#0f1b2b);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 12px 35px #0002}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team{background:#0a1727;border:1px solid var(--line);border-radius:14px;padding:16px}.team h3{margin:0;color:var(--muted);font-size:13px}.runs{font-size:36px;font-weight:900;margin:5px 0}.overs{color:var(--muted)}
+h2{font-size:21px;margin:0 0 12px}h3{margin:8px 0}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 4px}
+input,select{width:100%;background:#081525;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions button{min-width:48px}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#173d32;color:var(--green);font-size:12px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#332b1b55;color:#ffe4a8;border-radius:7px}
+.bracket{display:grid;grid-template-columns:repeat(4,minmax(155px,1fr));gap:10px;overflow:auto}.round{background:#0a1727;padding:12px;border:1px solid var(--line);border-radius:12px}.match{border:1px solid var(--line);padding:9px;border-radius:8px;margin:8px 0;background:#14243a}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+@media(max-width:600px){.scoregrid{grid-template-columns:1fr}.bracket{grid-template-columns:repeat(4,180px)}}
+</style>
+</head>
+<body>
+<header><div class="logo">DANGARA PRESENTS</div><div class="brand">🏏 DANGARA CRICKET</div><div class="sub">TOURNAMENT • LIVE SCORE • MATCH CENTER</div></header>
+<nav>
+<button class="tab" data-view="live">Live Score</button><button class="tab" data-view="schedule">Schedule</button><button class="tab" data-view="teams">Teams</button><button class="tab" data-view="players">Player Stats</button><button class="tab" data-view="knockout">Knockout</button><button class="tab" data-view="admin">Admin</button>
+</nav>
+<main>
+<section id="live" class="view active">
+<div class="card"><div class="row" style="align-items:center"><div><span class="pill">● LIVE MATCH CENTER</span><h2 style="margin-top:10px">मैच का लाइव स्कोर</h2><div class="muted" id="matchMeta">मैच शुरू होने की प्रतीक्षा है</div></div><div style="text-align:right"><div class="small">OVERS</div><strong id="oversLimit">Admin तय करेगा</strong></div></div></div>
+<div class="scoregrid">
+<div class="team"><h3 id="teamAName">TEAM A</h3><div class="runs" id="scoreA">0/0</div><div class="overs" id="oversA">0.0 Overs</div></div>
+<div class="team"><h3 id="teamBName">TEAM B</h3><div class="runs" id="scoreB">0/0</div><div class="overs" id="oversB">0.0 Overs</div></div>
+</div>
+<div class="card"><h2>मैच की जानकारी</h2><div id="tossInfo" class="muted">टॉस की जानकारी अभी उपलब्ध नहीं है।</div><p id="battingInfo" class="muted">बल्लेबाजी करने वाली टीम: —</p><p id="statusInfo" class="muted">मैच शुरू नहीं हुआ है।</p></div>
+<div class="notice">यह शुरुआती वेबसाइट प्रोटोटाइप है। अभी स्कोर इसी ब्राउज़र में सेव होता है; असली इंटरनेट लाइव-सिंक और सुरक्षित Admin Login जोड़ने के लिए डेटाबेस/बैकएंड कनेक्शन जरूरी होगा।</div>
+</section>
+<section id="schedule" class="view"><div class="card"><h2>📅 Match Schedule</h2><div id="scheduleList" class="muted">Admin अभी मैच शेड्यूल जोड़ सकता है।</div></div></section>
+<section id="teams" class="view"><div class="card"><h2>👥 Registered Teams <span class="pill" id="teamCount">0 / 16</span></h2><div id="teamList" class="muted">अभी कोई टीम रजिस्टर नहीं है।</div></div></section>
+<section id="players" class="view"><div class="card"><h2>🏅 Player Statistics</h2><div id="playerList" class="muted">बॉल-बाय-बॉल स्कोरिंग के साथ खिलाड़ी आँकड़े यहाँ दिखेंगे।</div></div></section>
+<section id="knockout" class="view"><div class="card"><h2>🏆 Knockout Bracket</h2><p class="muted">16 Teams → 8 Round 1 Winners → 4 Quarter Final Winners → 2 Semi Final Winners → Champion</p><div class="bracket"><div class="round"><b>Round 1</b><div id="r1"></div></div><div class="round"><b>Quarter Final</b><div id="qf"></div></div><div class="round"><b>Semi Final</b><div id="sf"></div></div><div class="round"><b>Final</b><div id="final"></div></div></div><p class="small">टाई होने पर Super Over से विजेता तय होगा।</p></div></section>
+<section id="admin" class="view">
+<div class="card" id="loginCard"><h2>🔐 Admin Login</h2><p class="muted">केवल टूर्नामेंट Admin के लिए।</p><label>Username</label><input id="username" autocomplete="username" placeholder="Username"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><div class="actions"><button class="primary" onclick="login()">Login</button></div><p class="small">डेमो में लॉगिन सेटअप नहीं है। वास्तविक वेबसाइट पर सुरक्षित सर्वर-साइड Authentication जोड़ा जाएगा।</p></div>
+<div class="card" id="adminPanel" hidden>
+<div class="row"><div><h2>⚙️ Admin Control Panel</h2><span class="pill">ADMIN SESSION</span></div><div style="text-align:right"><button onclick="logout()">Logout</button></div></div>
+<h3>मैच सेटअप</h3><div class="row"><div><label>Team A</label><input id="aName" placeholder="टीम A का नाम"></div><div><label>Team B</label><input id="bName" placeholder="टीम B का नाम"></div></div>
+<div class="row"><div><label>प्रति पारी ओवर</label><input id="limit" type="number" min="1" max="50" value="10"></div><div><label>मैच ग्राउंड</label><input id="ground" placeholder="ग्राउंड का नाम"></div></div>
+<div class="row"><div><label>मैच तारीख</label><input id="date" type="date"></div><div><label>मैच समय</label><input id="time" type="time"></div></div>
+<div class="actions"><button class="primary" onclick="setupMatch()">मैच सेट करें</button></div>
+<h3>टॉस</h3><div class="row"><div><label>Toss Winner</label><select id="tossWinner"><option>TEAM A</option><option>TEAM B</option></select></div><div><label>चुनाव</label><select id="tossChoice"><option>Batting</option><option>Bowling</option></select></div></div><button onclick="saveToss()">टॉस सेव करें</button>
+<h3>Ball by Ball Scoring</h3><div class="row"><div><label>वर्तमान बल्लेबाज</label><input id="striker" placeholder="बल्लेबाज का नाम"></div><div><label>गेंदबाज</label><input id="bowler" placeholder="गेंदबाज का नाम"></div></div>
+<div class="actions"><button onclick="ball(0)">0</button><button onclick="ball(1)">1</button><button onclick="ball(2)">2</button><button onclick="ball(3)">3</button><button onclick="ball(4)">4</button><button onclick="ball(6)">6</button><button onclick="extra('Wide')">Wide</button><button onclick="extra('No Ball')">No Ball</button><button onclick="wicket()">Wicket</button><button onclick="undo()">Undo</button></div>
+<p class="small">डेमो स्कोरिंग: Wide/No Ball पर 1 अतिरिक्त रन; Wicket पर विकेट बढ़ेगा। विस्तृत नियम (run-outs, byes, penalty आदि) बैकएंड संस्करण में जोड़े जाएँगे।</p>
+<h3>Team Registration (अधिकतम 16)</h3><div class="row"><div><label>टीम का नाम</label><input id="newTeam" placeholder="टीम का नाम"></div><div><label>कप्तान</label><input id="captain" placeholder="कप्तान का नाम"></div></div><button onclick="addTeam()">टीम रजिस्टर करें</button>
+<h3>Super Over / Match Result</h3><div class="row"><div><label>विजेता टीम</label><input id="winner" placeholder="विजेता टीम"></div><div><label>रिजल्ट नोट</label><input id="resultNote" placeholder="जैसे: Super Over से जीता"></div></div><button onclick="setResult()">रिजल्ट प्रकाशित करें</button>
+<h3>स्कोरिंग नियंत्रण</h3><button onclick="switchInnings()">अगली पारी शुरू करें</button> <button onclick="resetMatch()">मैच रीसेट करें</button>
+</div></section>
+</main><footer>© Dangara Cricket Tournament • Prototype v1</footer>
+<script>
+const $=id=>document.getElementById(id);
+let state={teams:[],a:{name:"TEAM A",runs:0,wickets:0,balls:0},b:{name:"TEAM B",runs:0,wickets:0,balls:0},innings:"a",limit:10,ground:"",date:"",time:"",toss:"",batting:"",status:"मैच शुरू नहीं हुआ।",events:[],players:{},schedule:[],result:""};
+function save(){localStorage.setItem("dangaraDemo",JSON.stringify(state));render()}
+function load(){try{const s=JSON.parse(localStorage.getItem("dangaraDemo"));if(s)state={...state,...s}}catch(e){}render()}
+function overs(b){return Math.floor(b/6)+"."+(b%6)}
+function render(){
+$("teamAName").textContent=state.a.name;$("teamBName").textContent=state.b.name;
+$("scoreA").textContent=state.a.runs+"/"+state.a.wickets;$("scoreB").textContent=state.b.runs+"/"+state.b.wickets;
+$("oversA").textContent=overs(state.a.balls)+" Overs";$("oversB").textContent=overs(state.b.balls)+" Overs";
+$("oversLimit").textContent=state.limit+" Overs";
+$("matchMeta").textContent=[state.date,state.time,state.ground].filter(Boolean).join(" • ")||"मैच शुरू होने की प्रतीक्षा है";
+$("tossInfo").textContent=state.toss||"टॉस की जानकारी अभी उपलब्ध नहीं है।";$("battingInfo").textContent="बल्लेबाजी करने वाली टीम: "+(state.batting||"—");$("statusInfo").textContent=state.result||state.status;
+$("teamCount").textContent=state.teams.length+" / 16";
+$("teamList").innerHTML=state.teams.length?state.teams.map((t,i)=>`<p>${i+1}. <b>${esc(t.name)}</b> — कप्तान: ${esc(t.captain)}</p>`).join(""):"अभी कोई टीम रजिस्टर नहीं है।";
+$("scheduleList").innerHTML=state.schedule.length?state.schedule.map(x=>`<p><b>${esc(x.a)} vs ${esc(x.b)}</b><br><span class="muted">${esc(x.date)} • ${esc(x.time)} • ${esc(x.ground)}</span></p>`).join(""):"Admin अभी मैच शेड्यूल जोड़ सकता है।";
+$("playerList").innerHTML=Object.keys(state.players).length?Object.entries(state.players).map(([n,p])=>`<p><b>${esc(n)}</b> — ${p.runs} रन • ${p.wickets} विकेट • ${p.fours} चौके • ${p.sixes} छक्के</p>`).join(""):"खिलाड़ी के आँकड़े बॉल रिकॉर्ड जुड़ने पर दिखेंगे।";
+$("r1").innerHTML=Array.from({length:8},(_,i)=>`<div class="match">Match ${i+1}<br><span class="small">Team ${i*2+1} vs Team ${i*2+2}</span></div>`).join("");
+$("qf").innerHTML=Array.from({length:4},(_,i)=>`<div class="match">Quarter Final ${i+1}</div>`).join("");
+$("sf").innerHTML=Array.from({length:2},(_,i)=>`<div class="match">Semi Final ${i+1}</div>`).join("");
+$("final").innerHTML=`<div class="match">🏆 Grand Final<br>${esc(state.result||"Winner TBD")}</div>`;
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(b.dataset.view).classList.add("active")});
+function login(){alert("यह केवल फ्रंटएंड प्रोटोटाइप है। सुरक्षित Admin Login जोड़ने के लिए Firebase/Supabase Authentication और सर्वर नियम सेट करने होंगे।");}
+function logout(){}
+function setupMatch(){state.a.name=$("aName").value||"TEAM A";state.b.name=$("bName").value||"TEAM B";state.limit=Math.max(1,Math.min(50,Number($("limit").value)||10));state.ground=$("ground").value;state.date=$("date").value;state.time=$("time").value;state.status="मैच सेट हो गया है।";state.schedule.push({a:state.a.name,b:state.b.name,date:state.date,time:state.time,ground:state.ground});save();alert("मैच सेटअप सेव हो गया।")}
+function saveToss(){let w=$("tossWinner").value,c=$("tossChoice").value;state.toss=w+" ने टॉस जीता और "+c+" चुनी।";state.batting=c==="Batting"?w:(w==="TEAM A"?"TEAM B":"TEAM A");save()}
+function player(n){if(!n)return null;if(!state.players[n])state.players[n]={runs:0,wickets:0,fours:0,sixes:0};return state.players[n]}
+function ball(r){let inn=state[state.innings],name=$("striker").value.trim();state.events.push(JSON.stringify(state));inn.runs+=r;inn.balls++;if(name){let p=player(name);p.runs+=r;if(r===4)p.fours++;if(r===6)p.sixes++}state.status="आखिरी गेंद पर "+r+" रन";save()}
+function extra(kind){state.events.push(JSON.stringify(state));state[state.innings].runs++;state.status=kind+" • 1 अतिरिक्त रन";save()}
+function wicket(){state.events.push(JSON.stringify(state));state[state.innings].wickets++;state[state.innings].balls++;let b=$("bowler").value.trim();if(b)player(b).wickets++;state.status="WICKET!";save()}
+function undo(){let prev=state.events.pop();if(prev){let restored=JSON.parse(prev);state=restored;save()}}
+function addTeam(){let n=$("newTeam").value.trim(),c=$("captain").value.trim();if(!n)return alert("टीम का नाम डालें");if(state.teams.length>=16)return alert("अधिकतम 16 टीमें रजिस्टर हो सकती हैं");state.teams.push({name:n,captain:c});$("newTeam").value="";$("captain").value="";save()}
+function setResult(){state.result=[$("winner").value,$("resultNote").value].filter(Boolean).join(" — ")||"रिजल्ट अपडेट";save()}
+function switchInnings(){state.innings=state.innings==="a"?"b":"a";state.status="नई पारी शुरू हुई।";save()}
+function resetMatch(){if(confirm("क्या आप वर्तमान मैच का स्कोर रीसेट करना चाहते हैं?")){state.a={name:state.a.name,runs:0,wickets:0,balls:0};state.b={name:state.b.name,runs:0,wickets:0,balls:0};state.innings="a";state.events=[];state.result="";state.status="मैच रीसेट हुआ।";save()}}
+load();
+</script>
+</body></html>
