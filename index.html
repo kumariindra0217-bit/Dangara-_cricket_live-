@@ -101,4 +101,26 @@ function switchInnings(){state.innings=state.innings==="a"?"b":"a";state.status=
 function resetMatch(){if(confirm("क्या आप वर्तमान मैच का स्कोर रीसेट करना चाहते हैं?")){state.a={name:state.a.name,runs:0,wickets:0,balls:0};state.b={name:state.b.name,runs:0,wickets:0,balls:0};state.innings="a";state.events=[];state.result="";state.status="मैच रीसेट हुआ।";save()}}
 load();
 </script>
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  <script type="module">
+const firebaseConfig = {
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+</script>
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+  apiKey: "AIzaSyBrksHaqq3OBDSkwaHbn0jAMvWE8btI480",
+  authDomain: "dangara-cricket-tournament.firebaseapp.com",
+  projectId: "dangara-cricket-tournament",
+  storageBucket: "dangara-cricket-tournament.firebasestorage.app",
+  messagingSenderId: "789153453014",
+  appId: "1:789153453014:web:c25fa04ace624099300a77",
+  measurementId: "G-KFSHK40RH0"
+};
 </body></html>
